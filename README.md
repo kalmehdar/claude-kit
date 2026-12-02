@@ -56,11 +56,11 @@ Some skills are worth starting with:
 | `reel-extract`, `learn-from-video` | Turn an Instagram reel, a TikTok or a tutorial video into a Claude skill |
 | `session-closeout`, `improve-system` | End a session with every fact in one home, and mine past sessions for rules worth adding |
 | `hyperframes` | Make videos from HTML |
-
-`media-use` and the hyperframes skills send anonymous usage data to their makers by default. Set `HYPERFRAMES_NO_TELEMETRY=1` (or `DO_NOT_TRACK=1`) to turn it off.
 | `caveman` | Much shorter answers, when you ask for them |
 | `3d-print-designer` | Designs printable parts in OpenSCAD with FDM rules, then checks them; tools in claude-3d-printing |
 | `cli-anything-drawio`, `cli-anything-libreoffice` | Diagrams and office documents from the command line (each needs its CLI-Anything harness installed) |
+
+`media-use` and the hyperframes skills send anonymous usage data to their makers by default. Set `HYPERFRAMES_NO_TELEMETRY=1` (or `DO_NOT_TRACK=1`) to turn it off.
 
 ## The skill gate (optional)
 
