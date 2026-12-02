@@ -39,6 +39,7 @@ Write it in your own words. Never copy the script.
   - the steps, written as instructions
   - a "Source" line with the link and the key timestamps
   - one worked example on the user's own work, where it fits
+- If you keep a catalogue of your skills (a list your router or `CLAUDE.md` reads), add one line for the new skill so it can be found.
 
 ## 4. Prove it
 
