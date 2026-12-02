@@ -21,6 +21,15 @@ python -c "import fitz; print(fitz.__doc__)"
 
 Install once: `pip install pymupdf==1.28.0 pillow reportlab`.
 
+If the system `python3` is managed by uv or the OS and refuses packages, give
+PyMuPDF its own venv (`python3 -m venv ~/.venvs/pdf && ~/.venvs/pdf/bin/pip install pymupdf==1.28.0`)
+and run every recipe as `~/.venvs/pdf/bin/python -I`. If a sandbox blocks `/tmp`,
+write scratch files to `$TMPDIR` instead.
+
+Another PDF skill installed beside this one may open with `from pypdf import ...`
+or offer OCR. Check those imports and tools exist before following it: a quick
+start that fails on line one is worse than none.
+
 What the recipes use:
 
 | | Version | |

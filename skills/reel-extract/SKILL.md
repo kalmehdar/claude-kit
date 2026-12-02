@@ -1,7 +1,7 @@
 ---
 name: reel-extract
-description: "Pull everything out of an Instagram reel (or a video file): caption, likes and comments, the spoken words with timings, every on-screen text card. Then turn what it teaches into Claude skills, workflows and tools. Use when the user pastes an instagram.com/reel/ or /p/ link, or says \"extract this reel\", \"what's in this reel\", \"break this down\", \"pull the content out of this\"."
-argument-hint: "<instagram reel url | path to .mp4>"
+description: "Pull everything out of an Instagram reel, a TikTok (video or photo carousel, vm.tiktok.com short links too) or a video file: caption, likes and comments, the spoken words with timings, every on-screen text card. Then turn what it teaches into Claude skills, workflows and tools. Use when the user pastes an instagram.com/reel/ or /p/ link or a tiktok.com or vm.tiktok.com link, or says \"extract this reel\", \"what's in this reel\", \"break this down\", \"pull the content out of this\"."
+argument-hint: "<instagram reel url | tiktok url | path to .mp4>"
 ---
 
 # reel-extract
@@ -32,11 +32,16 @@ The point of a reel is what it TEACHES. Turn that content into Claude skills, wo
 
 - **Read the content properly.** Every tool, site, command, framework, checklist or rule shown, item by item. When text on a card is too small on the sheets, pull full-size stills with ffmpeg at those timestamps and read them; never guess a card you couldn't read.
 - **Find the real source, never DM for it.** When a reel names or shows a tool but gates the link ("comment X", "DM me for the repo", "link in bio"), search GitHub yourself: `gh search repos "<name>" --sort stars --limit 10`, then `gh repo view <owner/repo>` to confirm the README matches what the reel shows (same name, same screenshots or features). Use names, logos, README text and URLs visible in the frames; web search if `gh` finds nothing. Record the repo URL, stars, last push and licence in **What it teaches**. If two candidates fit, list both and say which matches the frames. Never comment on or DM the creator.
+- **Not public yet?** When the reel shows something unreleased ("coming soon", no repo found, the creator's GitHub empty), say so plainly. Name the closest public project with its trust signals (stars, age, licence, a single commit or a real history), take ideas from it rather than code if those signals are thin, and give the BACKLOG row a date to look again.
 - **Then decide, per item:** a new skill in `~/.claude/skills/`, a change to an existing skill (check the list first), a script or scheduled workflow, a tool to adopt, or skip with the reason. Prefer extending an existing skill over a new one.
 - **Summarise other people's material in your own words**; never paste a creator's cards or script wholesale into a skill.
 - **Hooks, beats and posting tactics are out of scope** unless the user asks for them. A one-line note at most.
 
 Start the work straight away when it's local and reversible (writing or editing a skill counts); ask first for anything that installs on a server, spends money, touches production or posts publicly.
+
+## TikTok
+
+Same command with a TikTok link (`vm.tiktok.com/...` short links resolve on their own). Videos work like reels. A **photo carousel** (`/photo/<id>`) is not a video: the script reads it through the `/video/` path, which gives the caption, stats, the soundtrack and the **cover slide only** (`frames/slide-01.jpg`); the other slides need a login. The caption usually carries the content; if it doesn't, ask the user for screenshots of the slides. Never log in to TikTok.
 
 ## Then
 
@@ -47,7 +52,7 @@ Start the work straight away when it's local and reversible (writing or editing 
 
 ## Rules
 
-- Never log in to Instagram and never pass `--cookies-from-browser`. A reel Instagram hides behind a login comes back as `INSTAGRAM BLOCKED`: ask the user to save or screen-record it and send the file, then run the script on the file.
+- Never log in to Instagram or TikTok and never pass `--cookies-from-browser`. A reel Instagram hides behind a login comes back as `BLOCKED`: ask the user to save or screen-record it and send the file, then run the script on the file.
 - Views are usually hidden from logged-out requests; say "not shown", never guess.
 - Downloaded videos are for study only. Never repost them.
 - Several links at once: run the script once per link, then group items that several reels share in BACKLOG.md.

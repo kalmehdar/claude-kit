@@ -42,7 +42,17 @@ Do this in order. The order is what stops invention.
 4. **Only then write.** Every bullet comes from a matched row. Where a bullet merges two entries, cite both.
 5. **Show the sources back.** End with the ID for each bullet so the user can check every claim in one look.
 
-Lead with the entries most relevant to the role, not the most impressive ones. Generic transferable skills are true and weak; use them only when nothing better covers a requirement.
+Lead with the entries most relevant to the role, not the most impressive ones. Generic transferable skills are true and weak; use them only when nothing better covers a requirement, because they crowd out the things nobody else applying has.
+
+## Recurring traps
+
+Watch for these on every pass. Each is a claim that sounds true and drifts.
+
+- **The rounded-up grade.** An overall grade with a few higher module marks is still the overall grade. Never write a phrasing that lets a reader infer the higher result.
+- **The implied customer.** "Pre-revenue" and "building towards our first users" are accurate for a project with no paying users. Any wording that implies customers, revenue or adoption is not.
+- **The contested number.** When two of your own files disagree on a count (documents signed, users, uptime), write the claim without the number until someone checks the source and settles it.
+- **The partial skill.** Speaking a language is not writing it professionally; reading a codebase is not having built it. Bank the exact level and write that level.
+- **Figures typed from memory.** Prices, dates and numbers come from their source file or document each time, never retyped from an earlier draft.
 
 ## Interview practice
 
@@ -55,9 +65,23 @@ Build answers from banked entries: situation, what the user did, what happened, 
 
 **Never produce live interview help**, in-ear prompting, or anything meant to be read during an assessment. Practice and self-review only.
 
+## Audit every output, not just the one you edited
+
+One source often builds several files: a CV script with per-employer variants, a cover letter in three versions, the same bio on four sites. Fixing the source and rebuilding the default file leaves every other variant carrying the old claim.
+
+After any correction:
+
+1. Rebuild **every** variant, each with the flags it was built with. Check how the build script takes its options: a script that reads command-line flags silently ignores the same setting passed as an environment variable, and quietly rebuilds the default file instead. Read the output path it prints.
+2. Extract the text of **every** produced file (PDF included) and check the old claim is gone from all of them. Reading the produced file is the check; reading the script is not, because the script can be right while a stale file sits beside it.
+3. Older files the build no longer produces are superseded, not fixed. Do not send them; ask the user before archiving or moving anything in their personal folders.
+
 ## When something changes
 
 Add the entry straight away, with its source and status. Then:
 
 - If a `PLANNED` entry became `VERIFIED`, find every CV and draft that still says "working towards" and fix them all, not just the one in front of you. Re-read the produced PDFs, not only their source.
 - If something stopped being true, mark it `RETIRED` with the date and reason. Never delete it: a claim made in last month's application has to stay explicable.
+
+## Related
+
+Any skill or agent that writes about the user (CV, cover letter, application answers, LinkedIn, interview prep) should draw from the bank rather than from general notes or memory. Notes are where facts live for the assistant; the bank is where they live **with a status and a source**, which is what an application needs.

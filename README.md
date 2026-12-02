@@ -1,6 +1,6 @@
 # Claude kit
 
-Khalid's Claude Code setup, with everything personal taken out: 135 skills, 14 agents, the 3D printing skills (tools in [claude-3d-printing](https://github.com/kalmehdar/claude-3d-printing)), the plugins and MCP servers he uses, a writing-style rules file, a skill-gate hook, and a template for your own `CLAUDE.md`.
+Khalid's Claude Code setup, with everything personal taken out: 147 skills, 14 agents, the 3D printing skills (tools in [claude-3d-printing](https://github.com/kalmehdar/claude-3d-printing)), the plugins and MCP servers he uses, a writing-style rules file, a skill-gate hook, and a template for your own `CLAUDE.md`.
 
 ## Install
 
@@ -53,10 +53,14 @@ Some skills are worth starting with:
 | `review` | Checks work against the project's own rules and says honestly what was tested |
 | `evidence-bank` | Every claim on a CV or application cites a source you banked; copy its `TEMPLATE.md` to `~/.claude/evidence-bank.md` first |
 | `pre-launch-check` | Ten legal and money checks before a product goes public |
-| `reel-extract`, `learn-from-video` | Turn an Instagram reel or a tutorial video into a Claude skill |
+| `reel-extract`, `learn-from-video` | Turn an Instagram reel, a TikTok or a tutorial video into a Claude skill |
+| `session-closeout`, `improve-system` | End a session with every fact in one home, and mine past sessions for rules worth adding |
+| `hyperframes` | Make videos from HTML |
 | `caveman` | Much shorter answers, when you ask for them |
 | `3d-print-designer` | Designs printable parts in OpenSCAD with FDM rules, then checks them; tools in claude-3d-printing |
 | `cli-anything-drawio`, `cli-anything-libreoffice` | Diagrams and office documents from the command line (each needs its CLI-Anything harness installed) |
+
+`media-use` and the hyperframes skills send anonymous usage data to their makers by default. Set `HYPERFRAMES_NO_TELEMETRY=1` (or `DO_NOT_TRACK=1`) to turn it off.
 
 ## The skill gate (optional)
 

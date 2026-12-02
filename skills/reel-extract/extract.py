@@ -1,6 +1,6 @@
 """Pull everything out of one reel: caption, stats, video, frames, spoken words.
 
-  python ~/.claude/skills/reel-extract/extract.py <instagram-reel-url | local .mp4> [--out-root reels]
+  python ~/.claude/skills/reel-extract/extract.py <instagram-reel-url | tiktok-url | local .mp4> [--out-root reels]
 
 Writes reels/<date>-<account>-<id>/ with reel.mp4, meta.json, transcript.txt,
 words.json, frames/ (hook-NN every 0.5 s for 3 s, then body-NNN every second from 3 s) and extract.md (the facts filled in, the analysis sections left for
@@ -20,12 +20,17 @@ def run(cmd, **kw):
     return subprocess.run(cmd, capture_output=True, text=True, encoding='utf-8', errors='replace', env=env, **kw)
 
 
-def fetch(url, out):
+def fetch(url, out, photo=False):
     r = run([sys.executable, '-m', 'yt_dlp', '-J', '--no-warnings', url])
     if r.returncode:
         err = r.stderr.strip().splitlines()[-1] if r.stderr.strip() else 'unknown error'
+        # A TikTok photo carousel (/photo/<id>) is unsupported by yt-dlp, but the same id on the /video/ path
+        # returns its caption, stats, cover and soundtrack.
+        tt = re.search(r'(https://www\.tiktok\.com/@[^/\s]+)/photo/(\d+)', err)
+        if tt and not photo:
+            return fetch(f'{tt[1]}/video/{tt[2]}', out, photo=True)
         if re.search(r'login|cookies|rate.?limit|private', err, re.I):
-            sys.exit(f'INSTAGRAM BLOCKED: {err}\nThis reel is gone, private, or needs a login. Ask the user to send the video file '
+            sys.exit(f'BLOCKED: {err}\nThis post is gone, private, or needs a login. Ask the user to send the video file '
                      '(save it or screen-record it) and run this script on the file instead.')
         sys.exit(f'FETCH FAILED: {err}')
     meta = json.loads(r.stdout)
@@ -33,6 +38,13 @@ def fetch(url, out):
     day = meta.get('upload_date') or datetime.date.today().strftime('%Y%m%d')
     folder = out / f'{day[:4]}-{day[4:6]}-{day[6:]}-{acct}-{meta.get("id", "reel")}'
     folder.mkdir(parents=True, exist_ok=True)
+    if photo:
+        # Only the cover slide is reachable without a login; the caption usually carries the content.
+        fd = folder / 'frames'; fd.mkdir(exist_ok=True)
+        cover = next((t['url'] for t in meta.get('thumbnails', []) if t.get('id') in ('originCover', 'cover')), None)
+        if cover:
+            __import__('urllib.request').request.urlretrieve(cover, fd / 'slide-01.jpg')
+        meta['photo_post'] = True
     d = run([sys.executable, '-m', 'yt_dlp', '--no-warnings', '-f', 'best[ext=mp4]/best', '--merge-output-format', 'mp4',
              '-o', str(folder / 'reel.%(ext)s'), url])
     if d.returncode:
@@ -64,12 +76,12 @@ def main():
         keep['duration'] = float(run(['ffprobe', '-v', 'error', '-show_entries', 'format=duration', '-of', 'csv=p=0',
                                       str(video)]).stdout.strip() or 0)
     fd = folder / 'frames'; fd.mkdir(exist_ok=True)
-    for args in (['-t', '3', '-vf', 'fps=2,scale=768:-2', str(fd / 'hook-%02d.jpg')],
+    for args in () if meta.get('photo_post') else (['-t', '3', '-vf', 'fps=2,scale=768:-2', str(fd / 'hook-%02d.jpg')],
                  ['-ss', '3', '-vf', 'fps=1,scale=768:-2', str(fd / 'body-%03d.jpg')]):
         f = run(['ffmpeg', '-v', 'error', '-y', '-i', str(video), '-q:v', '3', *args])
         if f.returncode:
             print(f'WARNING: frame extraction failed: {f.stderr[-300:]}', file=sys.stderr)
-    frames = sorted(fd.glob('*.jpg'), key=lambda p: (not p.name.startswith('hook'), p.name))
+    frames = sorted(fd.glob('*.jpg'), key=lambda p: (not p.name.startswith(('hook', 'slide')), p.name))
     (folder / 'meta.json').write_text(json.dumps(keep, indent=1, ensure_ascii=False), encoding='utf-8')
 
     # Contact sheets: 12 labelled frames per image, so a reel is read in a handful of images, not 50.

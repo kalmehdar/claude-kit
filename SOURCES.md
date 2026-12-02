@@ -2,7 +2,7 @@
 
 Most of these are other people's open-source work. Every skill below has a known source and a licence that allows it to be shared, and its licence file is in its folder. Keep that file with the skill if you copy it.
 
-Checked on 20 November 2026 against each source repository on GitHub.
+Checked on 20 November 2026 against each source repository on GitHub; the eleven skills added on 2 December 2026 were checked that day.
 
 | Skill | Source | Licence |
 | --- | --- | --- |
@@ -29,6 +29,7 @@ Checked on 20 November 2026 against each source repository on GitHub.
 | carousel-builder | https://github.com/Ootto-AI/claude-content-skills | MIT |
 | caveman | https://github.com/JuliusBrussee/caveman | Apache-2.0 |
 | choreograph | https://github.com/emilkowalski/skills | MIT |
+| clean-user-facing-text | https://github.com/guillaumemeyer/watermarks-remover | MIT |
 | cli-anything-adguardhome | https://github.com/HKUDS/CLI-Anything | Apache-2.0 |
 | cli-anything-drawio | https://github.com/HKUDS/CLI-Anything | Apache-2.0 |
 | cli-anything-libreoffice | https://github.com/HKUDS/CLI-Anything | Apache-2.0 |
@@ -53,6 +54,7 @@ Checked on 20 November 2026 against each source repository on GitHub.
 | cross-platform-distribution | https://github.com/Ootto-AI/claude-content-skills | MIT |
 | cross-platform-reformatter | https://github.com/Ootto-AI/claude-content-skills | MIT |
 | cta-writer | https://github.com/Ootto-AI/claude-content-skills | MIT |
+| debug-openshell-cluster | https://github.com/NVIDIA/OpenShell | Apache-2.0 |
 | dm-script-writer | https://github.com/Ootto-AI/claude-content-skills | MIT |
 | emil-design-eng | https://github.com/emilkowalski/skills | MIT |
 | eu-ai-act-specialist | https://github.com/alirezarezvani/claude-skills | MIT |
@@ -65,6 +67,7 @@ Checked on 20 November 2026 against each source repository on GitHub.
 | frontend-checklist-global | https://github.com/thedaviddias/Front-End-Checklist | MIT |
 | frontend-design | https://github.com/anthropics/skills | Apache-2.0 (Anthropic, file in folder) |
 | gdpr-dsgvo-expert | https://github.com/alirezarezvani/claude-skills | MIT |
+| generate-sandbox-policy | https://github.com/NVIDIA/OpenShell | Apache-2.0 |
 | gestures | https://github.com/emilkowalski/skills | MIT |
 | going-viral | https://github.com/Ootto-AI/claude-content-skills | MIT |
 | graphify | https://github.com/safishamsi/graphify | Apache-2.0 |
@@ -72,6 +75,9 @@ Checked on 20 November 2026 against each source repository on GitHub.
 | hashtag-keyword-research | https://github.com/Ootto-AI/claude-content-skills | MIT |
 | hook-mining | https://github.com/Ootto-AI/claude-content-skills | MIT |
 | humanizer | https://github.com/blader/humanizer | MIT |
+| hyperframes | https://github.com/heygen-com/hyperframes (v0.9.104) | Apache-2.0 |
+| hyperframes-cli | https://github.com/heygen-com/hyperframes (v0.9.104) | Apache-2.0 |
+| hyperframes-registry | https://github.com/heygen-com/hyperframes (v0.9.104) | Apache-2.0 |
 | ig-audit | https://github.com/Jakeschincariol/instagram-agent-skill | MIT |
 | ig-caption | https://github.com/Jakeschincariol/instagram-agent-skill | MIT |
 | ig-carousel | https://github.com/Jakeschincariol/instagram-agent-skill | MIT |
@@ -86,12 +92,14 @@ Checked on 20 November 2026 against each source repository on GitHub.
 | ig-story | https://github.com/Jakeschincariol/instagram-agent-skill | MIT |
 | ig-viral | https://github.com/Jakeschincariol/instagram-agent-skill | MIT |
 | improve-animations | https://github.com/emilkowalski/skills | MIT |
+| improve-system | Khalid (own skill, made generic) | MIT |
 | influencer-partnerships | https://github.com/Ootto-AI/claude-content-skills | MIT |
 | ios-simulator-skill | https://github.com/conorluddy/ios-simulator-skill | MIT |
 | iso42001-specialist | https://github.com/alirezarezvani/claude-skills | MIT |
 | launch-retrospective | https://github.com/Ootto-AI/claude-content-skills | MIT |
 | learn-from-video | Khalid (own skill, made generic) | MIT |
 | linkedin-thought-leadership | https://github.com/Ootto-AI/claude-content-skills | MIT |
+| media-use | https://github.com/heygen-com/hyperframes (v0.9.104) | Apache-2.0 (sound effects: Pixabay Content License, see audio/assets/sfx/CREDITS.md) |
 | mobile-native | https://github.com/emilkowalski/skills | MIT |
 | modeling | https://github.com/majiayu000/claude-skill-registry | MIT |
 | neon-postgres | https://github.com/neondatabase/agent-skills | Apache-2.0 |
@@ -100,6 +108,7 @@ Checked on 20 November 2026 against each source repository on GitHub.
 | notion-sync | Khalid (own skill, made generic) | MIT |
 | omniverse | https://github.com/majiayu000/claude-skill-registry | MIT |
 | on-screen-text-writer | https://github.com/Ootto-AI/claude-content-skills | MIT |
+| openshell-cli | https://github.com/NVIDIA/OpenShell | Apache-2.0 |
 | paid-social-brief | https://github.com/Ootto-AI/claude-content-skills | MIT |
 | pdf-ops | Khalid (own skill, made generic) | MIT |
 | positioning-audit | https://github.com/Ootto-AI/claude-content-skills | MIT |
@@ -108,11 +117,13 @@ Checked on 20 November 2026 against each source repository on GitHub.
 | product-discovery | https://github.com/alirezarezvani/claude-skills | MIT |
 | profile-conversion-audit | https://github.com/Ootto-AI/claude-content-skills | MIT |
 | react-best-practices | https://github.com/shuding/better-all | MIT |
+| recordly | Khalid (own skill, made generic) | MIT |
 | reel-analyzer | https://github.com/Ootto-AI/claude-content-skills | MIT |
 | reel-builder | https://github.com/Ootto-AI/claude-content-skills | MIT |
 | reel-extract | Khalid (own skill, made generic) | MIT |
 | reel-scripter | https://github.com/Ootto-AI/claude-content-skills | MIT |
 | remove-animations | https://github.com/emilkowalski/skills | MIT |
+| remove-ai-marks | https://github.com/guillaumemeyer/watermarks-remover (commit 5a62be6) | MIT |
 | review | Khalid (own skill, made generic) | MIT |
 | review-animations | https://github.com/emilkowalski/skills | MIT |
 | rigging | https://github.com/majiayu000/claude-skill-registry | MIT |
@@ -121,6 +132,7 @@ Checked on 20 November 2026 against each source repository on GitHub.
 | security-audit | https://github.com/cloudflare/security-audit-skill | MIT |
 | seo-audit | https://github.com/coreyhaines31/marketingskills | MIT |
 | series-planner | https://github.com/Ootto-AI/claude-content-skills | MIT |
+| session-closeout | Khalid (own skill, made generic) | MIT |
 | social-analytics-report | https://github.com/Ootto-AI/claude-content-skills | MIT |
 | social-content | https://github.com/coreyhaines31/marketingskills | MIT |
 | social-listening | https://github.com/Ootto-AI/claude-content-skills | MIT |
